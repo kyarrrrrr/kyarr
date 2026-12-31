@@ -1,0 +1,408 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body: "Nunito", ui-rounded, system-ui, sans-serif;
+  --color-midnight-950: #0B0C1E;
+  --color-midnight-900: #14122B;
+  --color-midnight-800: #221630;
+  --color-champagne-100: #FFF4DC;
+  --color-champagne-200: #F7DFA8;
+  --color-champagne-300: #EFC676;
+  --color-champagne-400: #D7A149;
+  --color-rose-blush: #EFA1A8;
+  --color-rose-deep: #C46F7C;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background-color: #0E0F24;
+    color: #F7EFE4;
+    font-family: var(--font-body);
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+  }
+
+  button {
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #F2CD82;
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* Romantic midnight New Year's Eve sky */
+.romantic-night-sky {
+  background-color: #0E0F24;
+  background-image:
+    radial-gradient(ellipse 80% 55% at 50% 0%, rgba(72, 46, 86, 0.55) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 45% at 15% 88%, rgba(115, 52, 74, 0.36) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 45% at 88% 82%, rgba(158, 108, 48, 0.24) 0%, transparent 60%),
+    linear-gradient(180deg, #0A0C1D 0%, #14122B 48%, #221428 100%);
+}
+
+/* Warm champagne scrollbar for the heartfelt letter */
+.letter-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.letter-scroll::-webkit-scrollbar-track {
+  background: rgba(243, 207, 138, 0.08);
+  border-radius: 9999px;
+}
+
+.letter-scroll::-webkit-scrollbar-thumb {
+  background: rgba(239, 198, 118, 0.38);
+  border-radius: 9999px;
+}
+
+.letter-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(239, 198, 118, 0.62);
+}
+
+/* Animations (compositor-only: transform, opacity, filter) */
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.28;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.22);
+  }
+}
+
+@keyframes fireworkBloom {
+  0% {
+    transform: scale(0.15);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.85;
+  }
+  55% {
+    transform: scale(1.05);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+@keyframes bokehDrift {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 0.22;
+  }
+  50% {
+    transform: translateY(-18px) translateX(10px);
+    opacity: 0.42;
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(3deg);
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes driftUp {
+  0% {
+    transform: translateY(110vh) translateX(0px) scale(0.75) rotate(-8deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.58;
+  }
+  50% {
+    transform: translateY(50vh) translateX(18px) scale(0.95) rotate(8deg);
+  }
+  88% {
+    opacity: 0.48;
+  }
+  100% {
+    transform: translateY(-12vh) translateX(-14px) scale(1.05) rotate(-6deg);
+    opacity: 0;
+  }
+}
+
+@keyframes tapBurst {
+  0% {
+    transform: translate(-50%, -50%) translate(0px, 0px) scale(0.35) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) translate(var(--tx), var(--ty)) scale(1.1) rotate(var(--rot));
+    opacity: 0;
+  }
+}
+
+@keyframes heartShower {
+  0% {
+    transform: translateY(-10vh) translateX(0px) rotate(0deg) scale(0.8);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.95;
+  }
+  90% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(108vh) translateX(var(--sway, 30px)) rotate(var(--rot, 180deg)) scale(1.05);
+    opacity: 0;
+  }
+}
+
+@keyframes stepEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+}
+
+@keyframes shakeX {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  18% {
+    transform: translateX(-8px);
+  }
+  36% {
+    transform: translateX(8px);
+  }
+  54% {
+    transform: translateX(-6px);
+  }
+  72% {
+    transform: translateX(6px);
+  }
+  88% {
+    transform: translateX(-2px);
+  }
+}
+
+@keyframes heartPop {
+  0% {
+    transform: scale(0.7);
+  }
+  50% {
+    transform: scale(1.28);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes dinoPeek {
+  0%, 100% {
+    transform: translateX(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateX(-14px) rotate(-6deg);
+  }
+  65% {
+    transform: translateX(-10px) rotate(-4deg);
+  }
+  80% {
+    transform: translateX(-18px) rotate(-8deg);
+  }
+}
+
+@keyframes dinoBob {
+  0%, 100% {
+    transform: translateY(0px) scaleY(1) scaleX(1);
+  }
+  50% {
+    transform: translateY(-5px) scaleY(1.03) scaleX(0.98);
+  }
+}
+
+@keyframes dinoWiggle {
+  0%, 100% {
+    transform: rotate(-3deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(3deg) translateY(-4px);
+  }
+}
+
+@keyframes kissFloat {
+  0% {
+    transform: translate(0px, 0px) scale(0.4);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(28px, -28px) scale(1.25);
+    opacity: 0;
+  }
+}
+
+@keyframes bubbleRise {
+  0% {
+    transform: translateY(0px) scale(0.7);
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-24px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes blinkEye {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes waveArm {
+  0%, 100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(18deg);
+  }
+}
+
+@keyframes drawerSlideUp {
+  0% {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-step-enter {
+  animation: stepEnter 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-shake-x {
+  animation: shakeX 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.animate-heart-pop {
+  animation: heartPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.animate-float-gentle {
+  animation: floatGentle 3.2s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-dino-peek {
+  animation: dinoPeek 3.4s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.animate-dino-bob {
+  animation: dinoBob 2.2s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.animate-dino-wiggle {
+  animation: dinoWiggle 2.6s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.animate-wave-arm {
+  animation: waveArm 1.4s ease-in-out infinite;
+  transform-origin: center right;
+}
+
+.animate-blink {
+  animation: blinkEye 4s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+.animate-kiss-float {
+  animation: kissFloat 2.1s ease-out infinite;
+}
+
+.animate-bubble-rise {
+  animation: bubbleRise 2.4s ease-out infinite;
+}
+
+.animate-drawer-up {
+  animation: drawerSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.22s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-step-enter,
+  .animate-shake-x,
+  .animate-heart-pop,
+  .animate-float-gentle,
+  .animate-float-slow,
+  .animate-dino-peek,
+  .animate-dino-bob,
+  .animate-dino-wiggle,
+  .animate-wave-arm,
+  .animate-blink,
+  .animate-kiss-float,
+  .animate-bubble-rise,
+  .animate-drawer-up,
+  .animate-fade-in {
+    animation: none !important;
+  }
+}

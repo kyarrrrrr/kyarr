@@ -1,0 +1,6 @@
+{
+  "name": "Happy New Year Sayanggg",
+  "description": "Website kejutan tahun baru 2027 interaktif yang lucu dengan kunci PIN hati, karakter kuning menggemaskan, dan surat cinta yang bisa dikustomisasi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
